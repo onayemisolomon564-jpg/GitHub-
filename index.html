@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>BRAINSTORMING HUB OAU — GST 112 CBT</title>
+<style>
+:root{--bg:#071018;--card:#101b25;--card2:#162431;--line:#2a3b4b;--text:#f4f7fa;--muted:#a9b5c0;--accent:#25d366;--danger:#ff5c5c;--gold:#ffc857}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:900px;margin:auto;padding:18px}
+header{padding:12px 0 8px;text-align:center}
+.brand{font-size:14px;letter-spacing:1.5px;font-weight:800;color:var(--accent)}
+h1{font-size:29px;margin:8px 0}
+h2{font-size:22px;margin:8px 0 16px}
+p{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:15px 0;box-shadow:0 10px 30px #0002}
+input,select{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);background:#0c151e;color:var(--text);margin:6px 0 12px;font-size:16px}
+button,.btn{border:0;border-radius:10px;padding:13px 16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--accent);color:#041008}
+.secondary{background:#263746;color:#fff}
+.danger{background:var(--danger);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.notice{background:#2a2110;border-left:4px solid var(--gold);padding:14px;border-radius:9px;color:#ffe6a5}
+.success{background:#0d2b1c;border-left:4px solid var(--accent);padding:14px;border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:15px}
+.stat b{font-size:25px;display:block}
+.topbar{position:sticky;top:0;z-index:5;background:#071018ee;backdrop-filter:blur(8px);padding:10px 0;border-bottom:1px solid var(--line)}
+.progress{height:8px;background:#22313f;border-radius:99px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--accent);width:0}
+.timer{font-size:24px;font-weight:900;color:var(--gold)}
+.option{display:block;width:100%;text-align:left;background:#142330;color:#fff;border:1px solid var(--line);margin:10px 0;padding:15px;border-radius:12px}
+.option.selected{border-color:var(--accent);background:#123522}
+.option.correct{border-color:var(--accent);background:#123522}
+.option.wrong{border-color:var(--danger);background:#3a1717}
+.module-title{color:var(--accent);font-size:14px;font-weight:800}
+.grade{font-size:54px;font-weight:900}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+.small{font-size:13px;color:var(--muted)}
+@media(max-width:600px){h1{font-size:24px}.wrap{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">BRAINSTORMING HUB OAU</div>
+<h1>GST 112 CBT — Nigerian Peoples & Culture</h1>
+<p>Modules 1–10 • 100 Questions • 50 Minutes • Instant Score & Grade</p>
+</header>
+
+<section id="auth" class="card">
+<h2>Candidate Login / Registration</h2>
+<p>Enter your details before starting the CBT.</p>
+<label>Name</label>
+<input id="name" placeholder="Enter your full name" autocomplete="name">
+<label>Department</label>
+<input id="dept" placeholder="Enter your department">
+<label>Password</label>
+<input id="password" type="password" placeholder="Create/enter password">
+<button class="primary" onclick="continueToFollow()">Continue</button>
+<p class="small">For this standalone demo, your details are kept only in this browser session. This is not a secure server-side authentication system.</p>
+</section>
+
+<section id="follow" class="card hidden">
+<h2>Follow the Channel — Compulsory</h2>
+<div class="notice"><b>You must follow the Brainstorming Hub OAU WhatsApp Channel before taking the quiz.</b><br>
+Click the button below to open the channel. Then return here and tick the confirmation box.</div>
+<br>
+<a class="btn primary" href="https://whatsapp.com/channel/0029VbB3XyUGpLHNUSZ1Ge0r" target="_blank" rel="noopener">Follow the Channel</a>
+<label style="display:block;margin:18px 0">
+<input id="followed" type="checkbox" style="width:auto;margin-right:8px" onchange="toggleStart()">
+I have followed the Brainstorming Hub OAU channel.
+</label>
+<button id="startBtn" class="primary" disabled onclick="startQuiz()">Start GST 112 CBT</button>
+</section>
+
+<section id="quiz" class="hidden">
+<div class="topbar">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+<div><b id="candidate"></b><div class="small" id="qcounter"></div></div>
+<div class="timer" id="timer">50:00</div>
+</div>
+<div class="progress"><span id="progress"></span></div>
+</div>
+<div class="card">
+<div class="module-title" id="moduleLabel"></div>
+<h2 id="question"></h2>
+<div id="options"></div>
+<div style="display:flex;justify-content:space-between;gap:10px;margin-top:18px">
+<button class="secondary" id="prevBtn" onclick="prevQ()">Previous</button>
+<button class="primary" id="nextBtn" onclick="nextQ()">Next</button>
+</div>
+</div>
+</section>
+
+<section id="result" class="hidden">
+<div class="card" style="text-align:center">
+<div class="brand">BRAINSTORMING HUB OAU</div>
+<h1>GST 112 CBT RESULT</h1>
+<p id="resultCandidate"></p>
+<div class="grade" id="grade"></div>
+<h2 id="scoreText"></h2>
+<p id="gradeText"></p>
+</div>
+<div class="card">
+<h2>Section Scores</h2>
+<table><thead><tr><th>Module</th><th>Correct</th><th>Total</th><th>Percentage</th></tr></thead><tbody id="sectionBody"></tbody></table>
+</div>
+<div class="card">
+<h2>Performance Summary</h2>
+<div class="grid">
+<div class="stat"><span class="small">Total Questions</span><b id="totalQ"></b></div>
+<div class="stat"><span class="small">Correct</span><b id="correctQ"></b></div>
+<div class="stat"><span class="small">Wrong</span><b id="wrongQ"></b></div>
+<div class="stat"><span class="small">Unanswered</span><b id="unansweredQ"></b></div>
+</div>
+<br>
+<button class="primary" onclick="location.reload()">Take Another Test</button>
+</div>
+</section>
+</div>
+
+<script>
+const QUESTIONS = [{"m": 1, "q": "Nigeria is located approximately between which latitudes and longitudes?", "o": ["4°S–14°S and 3°W–15°W", "14°N–24°N and 13°E–25°E", "0°–10°N and 20°E–30°E", "4°N–14°N and 3°E–15°E"], "a": 3}, {"m": 1, "q": "Which body of water forms Nigeria's southern boundary?", "o": ["Red Sea", "Lake Chad", "Atlantic Ocean", "Mediterranean Sea"], "a": 2}, {"m": 1, "q": "Which country lies directly west of Nigeria?", "o": ["Niger", "Benin Republic", "Chad", "Cameroon"], "a": 1}, {"m": 1, "q": "The major vegetation belt around much of southern Nigeria is broadly associated with the:", "o": ["Mediterranean scrub", "Tundra", "Tropical rainforest", "Sahara desert"], "a": 2}, {"m": 1, "q": "Which of the following is a major ethnic group of Nigeria?", "o": ["Akan", "Yoruba", "Zulu", "Amhara"], "a": 1}, {"m": 1, "q": "Culture is best described as the:", "o": ["Climate of a society", "Political party of a society", "Inherited biological traits of a people", "Total way of life of a people"], "a": 3}, {"m": 1, "q": "Which of these is a material element of culture?", "o": ["Values", "Tools", "Norms", "Beliefs"], "a": 1}, {"m": 1, "q": "Which Nigerian region is most strongly associated with the Sahel/Sudan savanna transition?", "o": ["Southern rainforest", "Far northern Nigeria", "Niger Delta", "Coastal Lagos"], "a": 1}, {"m": 1, "q": "The diversity of Nigerian peoples is most directly reflected in the country's:", "o": ["Uniform ecological zone", "Single language", "Multiple ethnic and linguistic groups", "Single religious tradition"], "a": 2}, {"m": 1, "q": "Which river is one of the two major rivers whose confluence is at Lokoja?", "o": ["River Cross", "River Osun", "River Niger", "River Ogun"], "a": 2}, {"m": 2, "q": "Which traditional art is strongly associated with ancient Ife?", "o": ["Naturalistic bronze and terracotta sculpture", "Gothic stained glass", "Mosaic domes", "Roman marble busts"], "a": 0}, {"m": 2, "q": "Nok terracotta is especially significant because it provides evidence of an early Nigerian:", "o": ["Iron-working and artistic tradition", "European colony", "Modern political party", "Maritime empire"], "a": 0}, {"m": 2, "q": "The Benin bronzes are historically associated with the:", "o": ["Kanem-Bornu Empire", "Sokoto Caliphate", "Oyo Mesi", "Benin Kingdom"], "a": 3}, {"m": 2, "q": "A major function of traditional festivals in Nigerian societies is to:", "o": ["Erase cultural identity", "Transmit cultural values and strengthen communal bonds", "Replace all political institutions", "Prevent artistic expression"], "a": 1}, {"m": 2, "q": "Which is an example of intangible cultural heritage?", "o": ["Bronze vessel", "Woven mat", "Calabash", "Traditional song"], "a": 3}, {"m": 2, "q": "The Hausa-Fulani cultural zone is historically associated with the development of:", "o": ["City-states and emirates in northern Nigeria", "Only fishing villages", "Coastal plantation colonies", "Igbo village republics exclusively"], "a": 0}, {"m": 2, "q": "Which of the following is a common function of indigenous oral tradition?", "o": ["Creating rainfall", "Preserving history and collective memory", "Eliminating language diversity", "Replacing agriculture"], "a": 1}, {"m": 2, "q": "Traditional architecture can be regarded as culture because it reflects:", "o": ["Only modern science", "No social meaning", "Only foreign technology", "A people's environment, needs and values"], "a": 3}, {"m": 2, "q": "Which pair is correctly matched?", "o": ["Benin — Roman aqueducts", "Durbar — Igbo masquerade only", "Ife — famous naturalistic heads", "Nok — modern skyscrapers"], "a": 2}, {"m": 2, "q": "Cultural diffusion refers to the:", "o": ["Formation of mountains", "Spread of cultural traits between groups", "Complete disappearance of culture", "Biological inheritance of skin colour"], "a": 1}, {"m": 3, "q": "The 1914 amalgamation is significant because it:", "o": ["Created the Fourth Republic", "Created the modern political entity called Nigeria under one colonial administration", "Ended colonial rule", "Started the Nigerian Civil War"], "a": 1}, {"m": 3, "q": "Who is closely associated with the 1914 amalgamation of the Northern and Southern Protectorates?", "o": ["Herbert Macaulay", "Lord Lugard", "Nnamdi Azikiwe", "Obafemi Awolowo"], "a": 1}, {"m": 3, "q": "Before colonial consolidation, many Nigerian societies were organized as:", "o": ["Independent kingdoms, empires, communities and city-states", "A single centralized nation-state", "European provinces", "One military federation"], "a": 0}, {"m": 3, "q": "The Oyo Empire was primarily associated with which people?", "o": ["Igbo", "Tiv", "Kanuri", "Yoruba"], "a": 3}, {"m": 3, "q": "Kanem-Bornu was historically centered around the region of:", "o": ["Ondo coast", "Jos Plateau", "Lake Chad", "Niger Delta"], "a": 2}, {"m": 3, "q": "The Sokoto Caliphate emerged from the jihad associated with:", "o": ["Tafawa Balewa", "Usman dan Fodio", "Jaja of Opobo", "Queen Amina"], "a": 1}, {"m": 3, "q": "The political evolution of Nigeria involved interaction among indigenous institutions and:", "o": ["Antarctic governments", "Latin American empires", "Asian monarchies only", "Colonial administrative structures"], "a": 3}, {"m": 3, "q": "A key feature of many pre-colonial Nigerian societies was:", "o": ["Absence of agriculture", "Universal literacy in English", "Complete isolation", "Economic specialization and inter-community exchange"], "a": 3}, {"m": 3, "q": "The concept of political evolution in Nigeria primarily concerns the:", "o": ["Development of Nigeria as a political unit", "Formation of the Sahara", "Growth of European languages only", "History of one ethnic group"], "a": 0}, {"m": 3, "q": "Which institution is associated with traditional Yoruba political organization?", "o": ["Parliamentary cabinet", "Colonial governor only", "Oba and a council of chiefs", "Emirate only"], "a": 2}, {"m": 4, "q": "Nigeria became independent from British colonial rule on:", "o": ["1 January 1960", "15 January 1970", "29 May 1999", "1 October 1960"], "a": 3}, {"m": 4, "q": "The first Prime Minister of independent Nigeria was:", "o": ["Abubakar Tafawa Balewa", "Nnamdi Azikiwe", "Ahmadu Bello", "Obafemi Awolowo"], "a": 0}, {"m": 4, "q": "The first President of independent Nigeria was:", "o": ["Olusegun Obasanjo", "Nnamdi Azikiwe", "Abubakar Tafawa Balewa", "Yakubu Gowon"], "a": 1}, {"m": 4, "q": "Which political development helped prepare Nigeria for independence?", "o": ["Growth of nationalist movements and political parties", "Abolition of all political organizations", "End of education", "Closure of newspapers"], "a": 0}, {"m": 4, "q": "Nigeria became a republic in:", "o": ["1960", "1970", "1979", "1963"], "a": 3}, {"m": 4, "q": "The First Republic ended following a military coup in:", "o": ["1975", "1983", "1966", "1960"], "a": 2}, {"m": 4, "q": "The Nigerian Civil War lasted from:", "o": ["1983–1985", "1967–1970", "1960–1963", "1975–1979"], "a": 1}, {"m": 4, "q": "The Nigerian Civil War is also commonly known as the:", "o": ["Sokoto War", "Oyo War", "Benin War", "Biafran War"], "a": 3}, {"m": 4, "q": "A major theme in Nigeria's political evolution after independence is the shift between:", "o": ["Federal and foreign rule", "Civilian and military rule", "Monarchy and theocracy only", "Colonial and Roman rule"], "a": 1}, {"m": 4, "q": "The Fourth Republic began in:", "o": ["1983", "1979", "1963", "1999"], "a": 3}, {"m": 5, "q": "Pre-colonial inter-group relations in Nigeria were often maintained through:", "o": ["Only modern air travel", "Television networks", "International law courts", "Trade, migration, marriage, diplomacy and warfare"], "a": 3}, {"m": 5, "q": "Inter-group trade can promote peace because it creates:", "o": ["Mutual economic interests", "Permanent isolation", "Language extinction", "Ecological collapse"], "a": 0}, {"m": 5, "q": "Which of the following is an example of a non-economic basis of inter-group relations?", "o": ["Tax collection", "Marriage alliance", "Market pricing", "Currency exchange"], "a": 1}, {"m": 5, "q": "The trans-Saharan trade connected parts of northern Nigeria with:", "o": ["Australia only", "Antarctica", "North Africa and wider Saharan networks", "South America only"], "a": 2}, {"m": 5, "q": "Salt was historically important in trans-Saharan trade because it was:", "o": ["A political party", "A valuable commodity in many inland markets", "Used as a currency everywhere", "A weapon"], "a": 1}, {"m": 5, "q": "Which institution could help settle disputes between communities?", "o": ["Airports", "Modern banks only", "Traditional rulers and councils", "Foreign stock exchanges"], "a": 2}, {"m": 5, "q": "Marriage between members of different groups can function as a:", "o": ["Social link and alliance", "Barrier to communication", "Replacement for agriculture", "Form of taxation"], "a": 0}, {"m": 5, "q": "Migration may influence culture by causing:", "o": ["Exchange and blending of cultural practices", "Complete cultural isolation", "Loss of all languages immediately", "The disappearance of trade"], "a": 0}, {"m": 5, "q": "A major effect of markets in pre-colonial Nigeria was to:", "o": ["End local production", "Eliminate all social institutions", "Bring people from different communities into regular contact", "Prevent specialization"], "a": 2}, {"m": 5, "q": "Warfare in pre-colonial societies could be followed by:", "o": ["Treaties, alliances or renewed trade", "Automatic disappearance of all communities", "The end of agriculture everywhere", "Permanent foreign occupation in every case"], "a": 0}, {"m": 6, "q": "Nation building primarily involves:", "o": ["Promoting permanent ethnic hostility", "Ending public institutions", "Rejecting national laws", "Strengthening shared institutions, identity, citizenship and development"], "a": 3}, {"m": 6, "q": "Which is a major challenge to nation building in Nigeria?", "o": ["Traditional food", "Ethnic and religious tensions", "Cultural diversity itself", "Rainfall"], "a": 1}, {"m": 6, "q": "The Nigerian Civil War ended in:", "o": ["1975", "1983", "1970", "1967"], "a": 2}, {"m": 6, "q": "The '3Rs' associated with post-Civil War reconstruction were:", "o": ["Research, Reading and Revision", "Reconstruction, Rehabilitation and Reconciliation", "Revenue, Roads and Railways", "Religion, Rights and Reform"], "a": 1}, {"m": 6, "q": "National integration is strengthened when citizens:", "o": ["Reject other ethnic groups", "Ignore the law", "Promote discrimination", "Respect diversity and uphold common civic values"], "a": 3}, {"m": 6, "q": "A federal system can help manage diversity by:", "o": ["Sharing powers between levels of government", "Giving all power to one village", "Abolishing state governments", "Rejecting local administration"], "a": 0}, {"m": 6, "q": "Which institution is central to interpreting laws and protecting constitutional rights?", "o": ["Market union", "Traditional festival committee", "Sports club", "Judiciary"], "a": 3}, {"m": 6, "q": "Good governance is most closely associated with:", "o": ["Nepotism and corruption", "Political violence", "Accountability, transparency and effective service delivery", "Secrecy and impunity"], "a": 2}, {"m": 6, "q": "A major danger of corruption to nation building is that it can:", "o": ["Improve accountability automatically", "Strengthen equality automatically", "Increase public services without cost", "Divert public resources and weaken trust in institutions"], "a": 3}, {"m": 6, "q": "National unity does NOT require:", "o": ["Respect for diversity", "Civic responsibility", "Cultural uniformity", "Shared commitment to the state"], "a": 2}, {"m": 7, "q": "Indigenous trade in pre-colonial Nigeria was largely based on:", "o": ["Online banking", "Stock exchanges", "Cryptocurrency", "Exchange of goods and services through local and regional markets"], "a": 3}, {"m": 7, "q": "An important benefit of indigenous apprenticeship was:", "o": ["Elimination of craftsmanship", "Dependence on imports", "End of entrepreneurship", "Transmission of practical skills and self-reliance"], "a": 3}, {"m": 7, "q": "Social justice is concerned with:", "o": ["Fairness, rights and equitable access to opportunities and resources", "Privilege for one ethnic group", "Elimination of laws", "Political violence"], "a": 0}, {"m": 7, "q": "The judiciary contributes to social justice by:", "o": ["Producing crops", "Running traditional festivals", "Interpreting laws and adjudicating disputes", "Setting market prices"], "a": 2}, {"m": 7, "q": "Which is an example of a fundamental right?", "o": ["Right to ignore court orders", "Right to discriminate", "Right to personal liberty", "Right to own every public resource"], "a": 2}, {"m": 7, "q": "Economic self-reliance emphasizes:", "o": ["Permanent dependence on imports", "Avoiding all production", "Ending vocational training", "Using local skills and resources to build productive capacity"], "a": 3}, {"m": 7, "q": "Before 1960, colonial economic policies in Nigeria were strongly linked to:", "o": ["Complete economic isolation", "Digital services", "Export-oriented production of raw materials", "Industrial production of all finished goods locally"], "a": 2}, {"m": 7, "q": "Which commodity became particularly important in Nigeria's export economy during the colonial period?", "o": ["Cocoa", "Silk from Japan", "Coffee from Brazil", "Tea from India"], "a": 0}, {"m": 7, "q": "A market economy is primarily concerned with the interaction of:", "o": ["Soldiers and athletes", "Buyers and sellers", "Judges and lawyers only", "Teachers and students only"], "a": 1}, {"m": 7, "q": "National development is more sustainable when economic growth is accompanied by:", "o": ["Weak institutions", "Social justice and human development", "Exclusion and discrimination", "Resource waste"], "a": 1}, {"m": 8, "q": "GDP is commonly used to measure the:", "o": ["Value of final goods and services produced within an economy", "Number of ethnic groups", "Size of a country's land area", "Number of political parties"], "a": 0}, {"m": 8, "q": "Inflation refers to a sustained:", "o": ["General rise in the price level", "Fall in population", "Rise in rainfall", "Increase in literacy only"], "a": 0}, {"m": 8, "q": "Diversification of Nigeria's economy means:", "o": ["Stopping trade", "Developing multiple productive sectors rather than relying heavily on one sector", "Abandoning agriculture", "Depending only on crude oil"], "a": 1}, {"m": 8, "q": "Individual happiness in an economic context is influenced by factors such as:", "o": ["Ethnic identity alone", "Weather alone", "Political slogans alone", "Income, employment, security and access to basic services"], "a": 3}, {"m": 8, "q": "National transformation generally requires:", "o": ["Permanent unemployment", "Productivity, human capital, infrastructure and effective institutions", "Declining productivity", "Institutional weakness"], "a": 1}, {"m": 8, "q": "Which sector is especially important for Nigeria's food security and rural livelihoods?", "o": ["Film distribution only", "Agriculture", "Space tourism", "Deep-sea cruise tourism only"], "a": 1}, {"m": 8, "q": "As of 2026, Nigeria's federal economic reform agenda has emphasized fiscal discipline, infrastructure and macroeconomic stability. This is most directly related to:", "o": ["Economic transformation", "Cultural extinction", "Traditional marriage", "Climate classification"], "a": 0}, {"m": 8, "q": "According to Nigeria's Federal Ministry of Finance, the 2026 budget was described as a budget of:", "o": ["War", "Cultural isolation", "Abolition", "Consolidation"], "a": 3}, {"m": 8, "q": "Which current-affairs institution released the official timetable for Nigeria's 2027 General Elections in February 2026?", "o": ["INEC", "NBS", "CBN", "NYSC"], "a": 0}, {"m": 8, "q": "According to INEC's February 13, 2026 announcement, the 2027 Presidential and National Assembly elections were fixed for:", "o": ["16 January 2027", "6 March 2027", "1 October 2027", "20 February 2027"], "a": 3}, {"m": 9, "q": "A norm is best understood as a:", "o": ["Socially accepted rule or expectation of behaviour", "Type of currency", "Geographical feature", "Political party"], "a": 0}, {"m": 9, "q": "Values are:", "o": ["Principles or standards regarded as important by individuals or societies", "Only written laws", "Economic goods", "Physical objects"], "a": 0}, {"m": 9, "q": "Citizenship refers to:", "o": ["Ownership of land only", "Legal membership of a state with associated rights and duties", "Temporary residence in any country", "Membership of a football club"], "a": 1}, {"m": 9, "q": "One major civic responsibility is to:", "o": ["Avoid all community duties", "Promote violence", "Obey lawful rules and contribute responsibly to society", "Destroy public property"], "a": 2}, {"m": 9, "q": "Which is an example of a positive Nigerian civic value?", "o": ["Integrity", "Corruption", "Violence", "Dishonesty"], "a": 0}, {"m": 9, "q": "Socialization is the process through which people:", "o": ["Avoid interaction", "Learn the norms, values and expected behaviours of society", "Lose their culture immediately", "Become citizens automatically at birth"], "a": 1}, {"m": 9, "q": "The family is important in socialization because it:", "o": ["Has no influence on behaviour", "Exists only for economic exchange", "Replaces the constitution", "Is a major early source of norms and values"], "a": 3}, {"m": 9, "q": "Which of the following can undermine responsible citizenship?", "o": ["Community service", "Tolerance", "Cultism and other social vices", "Respect for law"], "a": 2}, {"m": 9, "q": "A citizen who protects public property is demonstrating:", "o": ["Political apathy", "Cultural isolation", "Economic inflation", "Civic responsibility"], "a": 3}, {"m": 9, "q": "Respect for cultural diversity is important because it can promote:", "o": ["Peaceful coexistence and national integration", "Permanent conflict", "Discrimination", "Social exclusion"], "a": 0}, {"m": 10, "q": "Which environmental problem is strongly associated with the Niger Delta?", "o": ["Volcanic ash from active volcanoes", "Permafrost melting", "Oil pollution", "Glacial erosion"], "a": 2}, {"m": 10, "q": "Desertification is particularly associated with parts of:", "o": ["The Atlantic Ocean", "Northern Nigeria", "The Niger Delta only", "The Lagos lagoon only"], "a": 1}, {"m": 10, "q": "Deforestation can contribute to:", "o": ["Reduced habitat loss", "Permanent soil fertility", "Soil erosion and biodiversity loss", "Increased forest cover"], "a": 2}, {"m": 10, "q": "Flooding can be worsened by:", "o": ["Afforestation alone", "Reduced rainfall", "Blocked drainage, heavy rainfall and poor land-use planning", "Proper drainage"], "a": 2}, {"m": 10, "q": "Gully erosion is characterized by:", "o": ["Deep channels formed by concentrated runoff", "Only wind movement of sand", "Sea-level tides only", "Volcanic eruptions"], "a": 0}, {"m": 10, "q": "Oil spills can harm aquatic ecosystems by:", "o": ["Contaminating water and damaging organisms and habitats", "Increasing fish reproduction automatically", "Purifying rivers", "Improving soil everywhere"], "a": 0}, {"m": 10, "q": "An effective environmental management strategy is:", "o": ["Waste reduction, proper disposal, enforcement and public awareness", "Open dumping everywhere", "Uncontrolled deforestation", "Ignoring pollution"], "a": 0}, {"m": 10, "q": "Climate change can increase environmental risks through:", "o": ["Elimination of drought", "Removal of all floods", "Changes in rainfall patterns, heat and extreme events", "Permanent stable weather"], "a": 2}, {"m": 10, "q": "Which practice can help reduce soil erosion?", "o": ["Uncontrolled bush burning", "Overgrazing", "Planting vegetation and using appropriate soil-conservation methods", "Removing all vegetation"], "a": 2}, {"m": 10, "q": "Environmental challenges are also development challenges because they can affect:", "o": ["Nothing beyond forests", "Health, livelihoods, agriculture and economic productivity", "Only wildlife photography", "Only tourism slogans"], "a": 1}];
+const CHANNEL = "https://whatsapp.com/channel/0029VbB3XyUGpLHNUSZ1Ge0r";
+let qs=[], idx=0, answers=[], seconds=3000, timer=null, candidate={name:"",dept:""};
+
+function $(id){return document.getElementById(id)}
+function continueToFollow(){
+  const name=$("name").value.trim(), dept=$("dept").value.trim(), pw=$("password").value;
+  if(!name||!dept||!pw){alert("Please enter your Name, Department and Password.");return}
+  candidate={name,dept};
+  sessionStorage.setItem("gst112_candidate",JSON.stringify(candidate));
+  $("auth").classList.add("hidden"); $("follow").classList.remove("hidden");
+}
+function toggleStart(){$("startBtn").disabled=!$("followed").checked}
+function startQuiz(){
+  if(!$("followed").checked){alert("Following the channel is compulsory before starting the quiz.");return}
+  qs=[...QUESTIONS].sort(()=>Math.random()-0.5);
+  answers=Array(qs.length).fill(null); idx=0; seconds=3000;
+  $("follow").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  $("candidate").textContent=candidate.name+" • "+candidate.dept;
+  render(); clearInterval(timer); timer=setInterval(tick,1000);
+}
+function tick(){
+  seconds--; updateTimer();
+  if(seconds<=0){clearInterval(timer);finish()}
+}
+function updateTimer(){
+  const m=Math.floor(seconds/60), s=seconds%60;
+  $("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function render(){
+  const x=qs[idx];
+  $("moduleLabel").textContent="MODULE "+x.m+" • QUESTION "+(idx+1);
+  $("question").textContent=x.q;
+  $("qcounter").textContent=(idx+1)+" / "+qs.length;
+  $("progress").style.width=((idx+1)/qs.length*100)+"%";
+  $("options").innerHTML="";
+  x.o.forEach((opt,i)=>{
+    const b=document.createElement("button");
+    b.className="option"+(answers[idx]===i?" selected":"");
+    b.textContent=String.fromCharCode(65+i)+". "+opt;
+    b.onclick=()=>{answers[idx]=i;render()};
+    $("options").appendChild(b);
+  });
+  $("prevBtn").disabled=idx===0;
+  $("nextBtn").textContent=idx===qs.length-1?"Submit Test":"Next";
+  updateTimer();
+}
+function nextQ(){
+  if(idx===qs.length-1){if(confirm("Submit your test now?")) finish(); return}
+  idx++; render();
+}
+function prevQ(){if(idx>0){idx--;render()}}
+function finish(){
+  clearInterval(timer);
+  let correct=0;
+  const section=Array.from({length:10},()=>({c:0,t:0}));
+  qs.forEach((x,i)=>{
+    section[x.m-1].t++;
+    if(answers[i]===x.a){correct++;section[x.m-1].c++}
+  });
+  const total=qs.length, wrong=answers.filter((a,i)=>a!==null&&a!==qs[i].a).length;
+  const unanswered=answers.filter(a=>a===null).length;
+  const pct=correct/total*100;
+  let grade="F", desc="Needs serious revision.";
+  if(pct>=70){grade="A";desc="Excellent performance."}
+  else if(pct>=60){grade="B";desc="Very good performance."}
+  else if(pct>=50){grade="C";desc="Good — keep revising."}
+  else if(pct>=45){grade="D";desc="Fair — more practice is needed."}
+  else if(pct>=40){grade="E";desc="Pass mark reached, but revision is strongly advised."}
+  $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+  $("resultCandidate").textContent=candidate.name+" • "+candidate.dept;
+  $("grade").textContent=grade;
+  $("scoreText").textContent=correct+" / "+total+" ("+pct.toFixed(1)+"%)";
+  $("gradeText").textContent=desc;
+  $("totalQ").textContent=total;$("correctQ").textContent=correct;$("wrongQ").textContent=wrong;$("unansweredQ").textContent=unanswered;
+  $("sectionBody").innerHTML=section.map((s,i)=>"<tr><td>Module "+(i+1)+"</td><td>"+s.c+"</td><td>"+s.t+"</td><td>"+(s.c/s.t*100).toFixed(0)+"%</td></tr>").join("");
+}
+</script>
+</body>
+</html>
