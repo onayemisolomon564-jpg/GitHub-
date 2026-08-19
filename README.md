@@ -1,2 +1,1 @@
-# GitHub-
-I'm a student 
+bhooau.vercel.cbt.app
